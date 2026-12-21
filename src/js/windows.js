@@ -9,6 +9,14 @@ const ICON_MAP = {
     'winamp':            '/images/desktop/winamp-icon.png',
     'trash':             '/images/desktop/lixeirawinxp.png',
     'cmd.exe':           '/images/desktop/cmd.png',
+    // first match wins: numbered sequels must come before 'resident evil'
+    'resident evil 2':   '/images/games/residentevil2.png',
+    'resident evil 3':   '/images/games/residentevil3.png',
+    'resident evil':     '/images/games/residentevil.png',
+    'doom':              '/images/games/doom.png',
+    'half-life':         '/images/games/halflife.png',
+    'gta':               '/images/games/gta.png',
+    'dino crisis':       '/images/games/dinocrisis.png',
 };
 const DEFAULT_ICON = '/images/desktop/windows-xp-logo.png';
 
@@ -155,7 +163,7 @@ export function criarJanela(iframeDoc, titulo, conteudo, largura = 400, altura =
             overflow: hidden;
             background: white;
         `;
-        conteudoDiv.innerHTML = `<iframe src="${conteudo}" style="width: 100%; height: 100%; border: none;"></iframe>`;
+        conteudoDiv.innerHTML = `<iframe src="${conteudo}" style="width: 100%; height: 100%; border: none;" allowfullscreen></iframe>`;
     } else {
         conteudoDiv.style.cssText = `
             padding: 10px;

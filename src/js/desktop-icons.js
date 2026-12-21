@@ -4,14 +4,16 @@ import { abrirPaint } from './paint.js';
 import { abrirWinamp } from './winamp.js';
 import { abrirTerminal } from './terminal.js';
 
+// Hosts must allow iframe embedding (retroonline.net does not). RE/Dino Crisis are the PS1 versions;
+// Half-Life is Valve's free Uplink demo on the webXash engine port.
 const GAMES = [
-    { label: 'resident evil.exe',   icon: 'residentevil.png',  url: 'https://retroonline.net/Windows/Resident%20Evil' },
-    { label: 'resident evil 2.exe', icon: 'residentevil2.png', url: 'https://retroonline.net/Windows/Resident%20Evil%202' },
-    { label: 'resident evil 3.exe', icon: 'residentevil3.png', url: 'https://retroonline.net/Windows/Resident%20Evil%203%3A%20Nemesis' },
-    { label: 'doom.exe',            icon: 'doom.png',          url: 'https://retroonline.net/DOSX/Doom' },
-    { label: 'half-life.exe',       icon: 'halflife.png',      url: 'https://retroonline.net/Windows/Half-Life' },
-    { label: 'gta.exe',             icon: 'gta.png',           url: 'https://retroonline.net/DOSX/Grand%20Theft%20Auto' },
-    { label: 'dino crisis.exe',     icon: 'dinocrisis.png',    url: 'https://retroonline.net/Windows/Dino%20Crisis' },
+    { label: 'resident evil.exe',   icon: 'residentevil.png',  url: 'https://archive.org/embed/psx_revil' },
+    { label: 'resident evil 2.exe', icon: 'residentevil2.png', url: 'https://archive.org/embed/ps1-cheat_resident-evil-2-dual-shock-claire' },
+    { label: 'resident evil 3.exe', icon: 'residentevil3.png', url: 'https://archive.org/embed/psx_revil3' },
+    { label: 'doom.exe',            icon: 'doom.png',          url: 'https://archive.org/embed/msdos_DOOM_1993' },
+    { label: 'half-life.exe',       icon: 'halflife.png',      url: 'https://x8bitrain.github.io/webXash/' },
+    { label: 'gta.exe',             icon: 'gta.png',           url: 'https://archive.org/embed/grand-theft-auto-1997-dma-design' },
+    { label: 'dino crisis.exe',     icon: 'dinocrisis.png',    url: 'https://archive.org/embed/psx_dinocris' },
 ];
 
 export function initDesktopIcons(iframeDoc) {
@@ -133,10 +135,9 @@ c'mon, fren, leave your mark!
                 </div>
             `, 320, 220);
 
-            // retroonline.net sends X-Frame-Options: SAMEORIGIN, so games can't run inside an XP window
             janela.addEventListener('dblclick', (ev) => {
                 const icon = ev.target.closest('.game-icon');
-                if (icon) window.open(icon.dataset.url, '_blank', 'noopener');
+                if (icon) criarJanela(iframeDoc, icon.querySelector('p').textContent, icon.dataset.url, 550, 320, true);
             });
         });
     }
