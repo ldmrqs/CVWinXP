@@ -8,7 +8,6 @@ const ICON_MAP = {
     'paint':             '/images/desktop/paint.png',
     'winamp':            '/images/desktop/winamp-icon.png',
     'trash':             '/images/desktop/lixeirawinxp.png',
-    'doom':              '/images/desktop/doom2.png',
     'cmd.exe':           '/images/desktop/cmd.png',
 };
 const DEFAULT_ICON = '/images/desktop/windows-xp-logo.png';

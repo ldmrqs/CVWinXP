@@ -22,7 +22,7 @@ The wallpaper is a tribute to one of my favorite bands, and the overall design i
 - **Notepad (Guestbook)** — visitors can leave messages that get sent via email through a backend API
 - **Paint** — a working MS Paint clone with pencil, brush, eraser, fill bucket, line, rectangle tools, color palette, and brush sizes
 - **Winamp** — a fully functional music player with a pixel-perfect Winamp 2.x skin, spectrum visualizer, playlist, shuffle/repeat, and transport controls
-- **Trash (Recycle Bin)** — contains a hidden copy of DOOM that runs via Archive.org embed
+- **Trash (Recycle Bin)** — hides classic games (Resident Evil 1–3, DOOM, Half-Life, GTA, Dino Crisis) that open on retroonline.net in a new tab
 - **Command Prompt** — a fake terminal with commands like `help`, `whoami`, `dir`, `ping`, `color`, `matrix` (rain effect), and hidden easter eggs
 - **Taskbar** — functional taskbar with window management (minimize, restore, focus)
 - **Clock** — live clock displayed in the taskbar
@@ -69,7 +69,6 @@ The wallpaper is a tribute to one of my favorite bands, and the overall design i
 │       ├── clock.js         # Taskbar clock
 │       ├── winamp.js        # Winamp music player
 │       ├── paint.js         # MS Paint clone
-│       ├── doom.js          # DOOM embed
 │       ├── terminal.js      # Command Prompt simulator
 │       ├── guestbook.js     # Guestbook (Notepad) logic
 │       └── api-config.js    # API URL configuration
