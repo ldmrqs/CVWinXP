@@ -30,7 +30,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: url("https://cdn.editorji.com/66fa8edc964fa_linkin-park-1.jpeg") no-repeat center center;
+    background: url("/images/monitor/wallpaper.jpg") no-repeat center center;
     background-size: cover;
     box-shadow:
         0 0 50px rgba(200, 210, 220, 0.7),

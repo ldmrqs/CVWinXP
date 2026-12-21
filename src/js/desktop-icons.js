@@ -1,9 +1,18 @@
 import { criarJanela, removeFromTaskbar } from './windows.js';
 import { gerarIPFalso, salvarAutografo } from './guestbook.js';
-import { abrirDoom } from './doom.js';
 import { abrirPaint } from './paint.js';
 import { abrirWinamp } from './winamp.js';
 import { abrirTerminal } from './terminal.js';
+
+const GAMES = [
+    { label: 'resident evil.exe',   icon: 'residentevil.png',  url: 'https://retroonline.net/Windows/Resident%20Evil' },
+    { label: 'resident evil 2.exe', icon: 'residentevil2.png', url: 'https://retroonline.net/Windows/Resident%20Evil%202' },
+    { label: 'resident evil 3.exe', icon: 'residentevil3.png', url: 'https://retroonline.net/Windows/Resident%20Evil%203%3A%20Nemesis' },
+    { label: 'doom.exe',            icon: 'doom.png',          url: 'https://retroonline.net/DOSX/Doom' },
+    { label: 'half-life.exe',       icon: 'halflife.png',      url: 'https://retroonline.net/Windows/Half-Life' },
+    { label: 'gta.exe',             icon: 'gta.png',           url: 'https://retroonline.net/DOSX/Grand%20Theft%20Auto' },
+    { label: 'dino crisis.exe',     icon: 'dinocrisis.png',    url: 'https://retroonline.net/Windows/Dino%20Crisis' },
+];
 
 export function initDesktopIcons(iframeDoc) {
     const internetExplorer = iframeDoc.querySelector('.internet');
@@ -113,35 +122,22 @@ c'mon, fren, leave your mark!
     if (lixeira) {
         lixeira.addEventListener('dblclick', (e) => {
             e.stopPropagation();
-            criarJanela(iframeDoc, 'Trash', `
-                <div style="
-                    display: flex;
-                    justify-content: left;
-                    align-items: left;
-                    height: 100%;
-                ">
-                    <div style="
-                        text-align: left;
-                        cursor: pointer;
-                        padding: 10px;
-                    " id="doomIcon">
-                        <img src="/images/desktop/doom2.png" alt="DOOM Icon" style="width: 40px; height: 20px;">
-                        <p style="
-                            font-size: 10px;
-                            margin: 0px 0 0 0;
-                            user-select: none;
-                            cursor: default;
-                        ">doom.exe</p>
-                    </div>
+            const janela = criarJanela(iframeDoc, 'Trash', `
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px;">
+                    ${GAMES.map(g => `
+                        <div class="game-icon" data-url="${g.url}" style="width: 64px; text-align: center; cursor: pointer;">
+                            <img src="/images/games/${g.icon}" alt="${g.label}" style="width: 32px; height: 32px; image-rendering: pixelated;">
+                            <p style="font-size: 10px; margin: 2px 0 0; user-select: none;">${g.label}</p>
+                        </div>
+                    `).join('')}
                 </div>
-            `, 280, 180);
+            `, 320, 220);
 
-            setTimeout(() => {
-                const doomIcon = iframeDoc.getElementById('doomIcon');
-                if (doomIcon) {
-                    doomIcon.addEventListener('dblclick', () => abrirDoom(iframeDoc));
-                }
-            }, 100);
+            // retroonline.net sends X-Frame-Options: SAMEORIGIN, so games can't run inside an XP window
+            janela.addEventListener('dblclick', (ev) => {
+                const icon = ev.target.closest('.game-icon');
+                if (icon) window.open(icon.dataset.url, '_blank', 'noopener');
+            });
         });
     }
 
